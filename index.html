@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Interactive family tree of the SSPX and the Resistance, 1905 to 2026: Rome, the Society's changing standing, every later split with its date and reason, and who refuses whose sacraments.">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Resistance Family Tree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: time-scaled tree. Lefebvre's life floats at top, Rome runs full width, the Society's line steps away from Rome as its standing changes, branches drop below. Lines sit in a layer beneath all text. */
+:root{
+  --paper:#eef0f2; --sheet:#f8f9fa; --ink:#1b2230; --muted:#5b6474; --rule:#cdd3db; --rubric:#a8322d; --v2:#ece2df;
+  --f-abp:#3a4252; --f-trad:#5b4a8a; --f-rome:#b58a12; --f-sede:#8c3b5a; --f-res:#a8322d; --f-pf:#c7641e; --f-hw:#3f7a4a; --f-bish:#7a6a2a;
+  --display:"Cinzel",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12161d; --sheet:#1a1f28; --ink:#e4e7ec; --muted:#9aa3b2; --rule:#2e3542; --rubric:#e0716a; --v2:#2a2227;
+  --f-abp:#c9d0db; --f-trad:#a996e0; --f-rome:#e2bb4f; --f-sede:#d47ca0; --f-res:#e0716a; --f-pf:#eb9a5c; --f-hw:#7cc189; --f-bish:#cdbb72; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12161d; --sheet:#1a1f28; --ink:#e4e7ec; --muted:#9aa3b2; --rule:#2e3542; --rubric:#e0716a; --v2:#2a2227;
+  --f-abp:#c9d0db; --f-trad:#a996e0; --f-rome:#e2bb4f; --f-sede:#d47ca0; --f-res:#e0716a; --f-pf:#eb9a5c; --f-hw:#7cc189; --f-bish:#cdbb72; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1380px;margin:0 auto;display:grid;gap:28px}
+header{display:grid;gap:8px;border-bottom:2px solid var(--rubric);padding-bottom:16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rubric)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0}
+.lede{max-width:72ch;color:var(--muted);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none;display:block}
+.legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media (max-width:1040px){.main{grid-template-columns:1fr}}
+.chart{min-width:0;background:var(--sheet);border:1px solid var(--rule);overflow-x:auto}
+svg{display:block}
+.grid line{stroke:var(--rule)}
+.grid text{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.era text{fill:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.v2band{fill:var(--v2)}
+.guide{stroke:var(--rule);stroke-dasharray:2 5}
+.lines,.grid,.era{pointer-events:none}
+.txt text{paint-order:stroke fill;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.br{cursor:pointer}
+.br .hit{fill:transparent}
+.lab{font-family:var(--body);font-size:13px;font-weight:600;fill:var(--ink)}
+.yr{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.ann{font-family:var(--mono);font-size:9.5px;fill:var(--muted)}
+.lvl{font-family:var(--mono);font-size:9px;letter-spacing:.05em;fill:var(--muted)}
+.v2lab{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--rubric)}
+.br.txt:hover .lab,.br.txt.sel .lab{text-decoration:underline}
+.br.sel .hit{fill:color-mix(in srgb,var(--rubric) 9%,transparent)}
+.br.txt.sel text{stroke:color-mix(in srgb,var(--rubric) 9%,var(--sheet))}
+.br.dim{opacity:.35}
+.br.out{opacity:.12}.br.out.sel{opacity:.5}
+.br:focus{outline:none}.br:focus-visible .hit{stroke:var(--rubric);stroke-width:1.5}
+.detail{position:sticky;top:max(16px,env(safe-area-inset-top,0px));background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--c);padding:20px;display:grid;gap:12px;min-width:0}
+@media (max-width:1040px){.detail{position:static}}
+.detail .kind{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.detail h3{font-family:var(--display);font-size:22px;margin:0;line-height:1.2;text-wrap:balance}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14px}
+.facts dt{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
+.facts dd{margin:0}
+.why{border-left:2px solid var(--rubric);padding-left:12px}
+.detail h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--rubric);margin:0 0 4px}
+.detail p{margin:0}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.steps li{display:grid;grid-template-columns:6.6em 1fr;gap:8px}
+.steps b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);padding-top:2px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links button{all:unset;cursor:pointer;font-size:13px;padding:3px 8px;border:1px solid var(--rule)}
+.links button:focus-visible{outline:2px solid var(--rubric)}
+.reg-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--rule);color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.chip:focus-visible{outline:2px solid var(--rubric)}
+.register{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}
+.ev{display:grid;grid-template-columns:7.2em 8px minmax(0,1fr);gap:0 10px;padding:8px 0;border-bottom:1px dotted var(--rule);font-size:14px}
+.ev .d{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.ev .m{width:8px;height:8px;margin-top:6px;background:var(--c);border-radius:50%}
+.ev .g{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.nations{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:4px}
+.nl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vtree{display:grid;gap:28px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--rule)}
+.tab{all:unset;cursor:pointer;font-family:var(--display);font-size:17px;padding:10px 16px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--rubric)}
+.tab:focus-visible{outline:2px solid var(--rubric)}
+.refuses{display:grid;gap:14px}
+.rwrap{overflow-x:auto;background:var(--sheet);border:1px solid var(--rule)}
+.rtab{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.rtab th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2px solid var(--rule)}
+.rtab td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.rtab td.g{font-weight:700;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--sheet));min-width:9em}
+.rtab td.o,.rtab td.b{color:var(--muted);font-size:13px}
+.rtab tr.gstart td{border-top:2px solid var(--rule)}
+.mwrap{overflow-x:auto;background:var(--sheet);border:1px solid var(--rule)}
+.mtx{border-collapse:collapse;width:100%;min-width:780px;font-size:13px}
+.mtx th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px 6px;text-align:center;border-bottom:2px solid var(--rule);vertical-align:bottom}
+.mtx thead th.ch{border-top:4px solid var(--c);color:var(--ink)}
+.mtx th.rh{text-align:left;font-family:var(--body);font-size:14px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);border-left:4px solid var(--c);border-bottom:1px solid var(--rule);white-space:nowrap;padding:8px 12px;vertical-align:middle}
+.mtx td{border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);text-align:center;padding:6px;height:48px}
+.mtx td.diag{background:repeating-linear-gradient(45deg,transparent 0 7px,var(--rule) 7px 8px)}
+.cell{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:140px;min-height:34px;padding:5px 8px;font-size:11.5px;line-height:1.25;font-weight:600;font-style:normal;text-align:center;border-radius:2px}
+.mkey .cell{width:auto}
+.cell.v{background:var(--rubric);color:var(--sheet)}
+.cell.s{background:var(--f-trad);color:var(--sheet)}
+.cell.vs{background:linear-gradient(90deg,var(--rubric) 50%,var(--f-trad) 50%);color:var(--sheet)}
+.cell.r{background:color-mix(in srgb,var(--f-trad) 22%,var(--sheet));color:var(--ink)}
+.cell.i{box-shadow:inset 0 0 0 2px var(--muted);color:var(--ink);background:transparent}
+.mtx .cell[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.mtx .cell:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.mkey span{display:inline-flex;align-items:center;gap:8px}
+.mkey .cell{cursor:default;min-width:0;padding:3px 7px;font-size:11px}
+.mdet{background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--c,var(--rule));padding:14px 16px;font-size:14px;display:grid;gap:6px;max-width:90ch}
+.mdet .mh{font-family:var(--display);font-size:18px}
+.mdet .mm{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.subh{font-family:var(--display);font-weight:600;font-size:19px;margin:8px 0 0}
+.srcs{display:grid;gap:10px}.srcs ul{margin:0;padding:0;list-style:none;columns:2 300px;column-gap:28px;font-size:14px}.srcs li{break-inside:avoid;padding:3px 0}.srcs a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+.foot{font-size:13px;color:var(--muted);max-width:84ch;margin:0}
+:root{--f-vig:var(--muted)}
+.mlist{display:none;gap:6px;min-width:0}
+.mi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px;background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--c);font-size:14px;min-width:0}
+.mi .mn{min-width:0}
+.mi[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--sheet))}
+.mi:focus-visible{outline:2px solid var(--rubric)}
+.my{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:720px){.chart{display:none}.mlist{display:grid}}
+.k-vig{--c:var(--f-vig)}.k-abp{--c:var(--f-abp)}.k-trad{--c:var(--f-trad)}.k-rome{--c:var(--f-rome)}.k-sede{--c:var(--f-sede)}.k-res{--c:var(--f-res)}.k-pf{--c:var(--f-pf)}.k-hw{--c:var(--f-hw)}.k-bish{--c:var(--f-bish)}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Lefebvrist lineage · 1905 to 2026</div>
+  <h1>The Resistance Family Tree</h1>
+  <p class="lede">Rome runs along the top. The Society's line steps away from it each time its standing changed. Bodies that returned to communion run beneath Rome in its colour; every other body grows from its parent at the year it became distinct. Click any line for dates, founder and the reason for the split.</p>
+  <div class="legend" id="legend"></div>
+  <div class="legend marks">
+    <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M5 15 V8 Q5 3 10 3 H33" fill="none" stroke="var(--f-rome)" stroke-width="3"/></svg>Curve: went straight from the Society to Rome</span>
+    <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 13 H14" stroke="var(--f-trad)" stroke-width="3"/><path d="M14 13 V3 H33" fill="none" stroke="var(--f-rome)" stroke-width="3"/><circle cx="14" cy="3" r="3" fill="var(--sheet)" stroke="var(--f-rome)" stroke-width="2"/></svg>Ring: reconciled after years on its own</span>
+    <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M5 1 V12 Q5 14 8 14 H33" fill="none" stroke="var(--f-trad)" stroke-width="2.5" stroke-dasharray="3 3"/></svg>Dashed start: allied with Lefebvre, not split from the Society</span>
+    <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 4 H13 L18 12 H33" fill="none" stroke="var(--f-trad)" stroke-width="3.5"/></svg>Step: the Society's standing changes</span>
+    <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8 H33" stroke="var(--f-bish)" stroke-width="3"/><circle cx="12" cy="8" r="4" fill="var(--f-bish)"/><circle cx="24" cy="8" r="4" fill="var(--f-bish)"/></svg>Dots on a line: consecrations</span>
+    <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M2 8 H33" stroke="var(--f-vig)" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>Dotted: reported, unconfirmed</span>
+  </div>
+  <div class="nations"><span class="nl">Scale</span><div class="chips" id="scale"></div><span class="nl" style="margin-left:12px">Theme</span><div class="chips" id="theme"></div></div>
+</header>
+<nav class="tabs" aria-label="Views"><button class="tab" id="tab-tree" aria-pressed="true">Family tree</button><button class="tab" id="tab-refuses" aria-pressed="false">Who refuses whom</button></nav>
+<div id="view-tree" class="vtree">
+<section class="main">
+  <div class="chart" id="chart" aria-label="Family tree chart"></div>
+  <div class="mlist" id="mlist" aria-label="Family tree list"></div>
+  <article class="detail" id="detail" aria-live="polite"></article>
+</section>
+<section style="display:grid;gap:12px">
+  <div class="reg-head"><h2>Key Dates</h2><div class="chips" id="chips"></div></div>
+  <ol class="register" id="register"></ol>
+</section>
+</div>
+<section id="view-refuses" class="refuses" hidden>
+  <p class="lede">Whose sacraments each group avoids, and whether the objection is to validity (doubtful orders) or to standing (communion, jurisdiction, doctrine).</p>
+  <div class="mwrap"><table class="mtx" id="mtx"></table></div>
+  <div class="mkey"><span><i class="cell v">Orders</i>doubts the validity of their orders</span><span><i class="cell s">Standing</i>communion, jurisdiction or doctrine</span><span><i class="cell vs">Both</i>orders and standing</span><span><i class="cell r">As a rule</i>avoided, with exceptions allowed</span><span><i class="cell i">Inferred</i>no formal statement found</span></div>
+  <div class="mdet" id="mdet"><b>Click a cell</b> for the grounds and what they rest on.</div>
+  <h3 class="subh">All refusals</h3>
+  <div class="rwrap"><table class="rtab">
+  <thead><tr><th>Group</th><th>Refuses sacraments from</th><th>Grounds</th><th>Objection to</th><th>Basis</th></tr></thead>
+  <tbody>
+  <tr class="k-rome gstart"><td class="g" rowspan="1">Rome</td><td>The SSPX and every body that grew from it outside communion</td><td>Since the DDF decree of 2 Jul 2026 (confirmed by Leo XIV on 1 Dec 2026) the SSPX is in schism; its ministers celebrate unlawfully, and confessions and marriages before them are invalid. Resistance, sedevacantist and Thuc-line clergy were already outside communion.</td><td class="o">Standing; validity of confession and marriage</td><td class="b">Documented: DDF decree</td></tr>
+  <tr class="k-trad gstart"><td class="g" rowspan="1">SSPX</td><td>Resistance chapels (Williamson, Pfeiffer, Hewko)</td><td>Set up against the Society without jurisdiction; attendance not encouraged.</td><td class="o">Standing</td><td class="b">General practice</td></tr>
+  <tr class="k-bish gstart"><td class="g" rowspan="4">Williamson line</td><td>Rome (the New Mass)</td><td>Avoided as a rule, but not absolutely. Williamson at Mahopac, 28 Jun 2015: "stay away from the Novus Ordo Mass. But, exceptionally...", adding that it could in some cases build the faith. He did not deny its validity.</td><td class="o">Standing (doctrine); validity not denied</td><td class="b">Documented: Mahopac conference</td></tr>
+  <tr class="k-bish"><td>SSPX ("neo-SSPX")</td><td>The Resistance exists as the alternative to the Society after 2012, and in practice its faithful avoid Society chapels. No blanket ban from Williamson himself has been found.</td><td class="o">Standing</td><td class="b">Practice; no formal ban found</td></tr>
+  <tr class="k-bish"><td>Pfeiffer, and any priest he ordains</td><td>Pfeiffer's 2020 consecration by Neal Webster (Feeneyite, sedevacantist, Thuc line) had the essential form mangled on video, and the repeat was unfilmed. Doubtful episcopal orders make his ordinations doubtful. Also his reintroduction of Ambrose Moran.</td><td class="o">Validity</td><td class="b">Documented</td></tr>
+  <tr class="k-bish"><td>Hewko</td><td>Hewko's orders are not in doubt. He is treated as having cut himself off, with no bishop and no succession.</td><td class="o">Standing</td><td class="b">Inferred from the split; no formal statement found</td></tr>
+  <tr class="k-pf gstart"><td class="g" rowspan="2">Pfeiffer</td><td>Rome and the SSPX</td><td>Absolute: the New Mass is never to be attended, and the Society is treated as compromised since 2012.</td><td class="o">Standing (doctrine)</td><td class="b">Documented</td></tr>
+  <tr class="k-pf"><td>Williamson line</td><td>Broke with Williamson after Mahopac in 2015 over his allowing exceptions for the New Mass.</td><td class="o">Standing (doctrine)</td><td class="b">Documented</td></tr>
+  <tr class="k-hw gstart"><td class="g" rowspan="3">Hewko and Ruiz</td><td>Rome and the SSPX</td><td>Absolute, as with Pfeiffer: the New Mass is never to be attended, and the Society is treated as compromised since 2012.</td><td class="o">Standing (doctrine)</td><td class="b">Documented: The Recusant</td></tr>
+  <tr class="k-hw"><td>Pfeiffer</td><td>Fr Ruiz, 1 Aug 2020: the faithful should "distance themselves from all contact with Father Pfeiffer" after the Webster consecration. Hewko left OLMC in Feb 2019 over Moran.</td><td class="o">Validity and standing</td><td class="b">Documented: Ruiz statement; Hewko sermons</td></tr>
+  <tr class="k-hw"><td>Williamson's Broadstairs line</td><td>Williamson's Mahopac remarks on the New Mass and his acceptance of Novus Ordo miracles; called the "fake Resistance" by The Recusant. Not applied to Bp Faure, with whom Hewko was in contact in 2023.</td><td class="o">Standing (doctrine)</td><td class="b">Documented: The Recusant; Hewko sermon, 15 Oct 2023</td></tr>
+  <tr class="k-sede gstart"><td class="g" rowspan="2">SSPV</td><td>Thuc-line clergy (Dolan, Sanborn and others)</td><td>The SSPV rejects orders derived from Abp Thuc as doubtful.</td><td class="o">Validity</td><td class="b">Documented</td></tr>
+  <tr class="k-sede"><td>SSPX and Resistance priests</td><td>Their Masses name the reigning pope in the Canon ("una cum"), whom sedevacantists hold is not pope.</td><td class="o">Standing (doctrine)</td><td class="b">Documented: sedevacantist writers</td></tr>
+  <tr class="k-sede gstart"><td class="g" rowspan="1">St Gertrude the Great and the Roman Catholic Institute</td><td>SSPX and Resistance priests</td><td>The same "una cum" objection: naming the reigning pope in the Canon.</td><td class="o">Standing (doctrine)</td><td class="b">Documented: sedevacantist writers</td></tr>
+  </tbody></table></div>
+</section>
+<section class="srcs"><h2>Sources</h2><ul>
+<li><a href="https://en.wikipedia.org/wiki/SSPX_Resistance">Wikipedia: SSPX Resistance</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Richard_Nelson_Williamson">Wikipedia: Richard Williamson</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Paul_Morgan_(priest)">Wikipedia: Paul Morgan</a></li>
+<li><a href="https://www.wmreview.org/p/five-debts-williamson">WM Review: Williamson's consecrations</a></li>
+<li><a href="https://respicestellam.org/about/">Respice Stellam: Regina Martyrum House</a></li>
+<li><a href="https://sajm-siteofficiel.blogspot.com/2016/08/decret-derection.html">SAJM decree of erection, 22 Aug 2016</a></li>
+<li><a href="https://novusordowatch.org/2015/07/bishop-williamson-novus-ordo-mass/">Mahopac conference, 28 Jun 2015</a></li>
+<li><a href="https://thecatacombs.org/showthread.php?tid=399">Fr Hewko on leaving OLMC</a></li>
+<li><a href="https://novusordowatch.org/2020/07/neal-webster-fails-at-joseph-pfeiffer-consecration/">Pfeiffer's consecration, 29 Jul 2020</a></li>
+<li><a href="https://insidethevatican.com/news/newsflash/letter-9-2025-mon-jan-27-top-ten-2024-4/">Inside the Vatican: Viganò report</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Society_of_Saint_Pius_V">Wikipedia: Society of St Pius V</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Daniel_Dolan">Wikipedia: Daniel Dolan</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Donald_Sanborn">Wikipedia: Donald Sanborn</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Le_Barroux_Abbey">Wikipedia: Le Barroux Abbey</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Personal_Apostolic_Administration_of_Saint_John_Mary_Vianney">Wikipedia: Campos Apostolic Administration</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Transalpine_Redemptorist">Wikipedia: Sons of the Most Holy Redeemer</a></li>
+<li><a href="https://orcadian.co.uk/papa-stronsay-bishop-excommunicated-after-clear-break-with-church/">The Orcadian: Papa Stronsay excommunication</a></li>
+<li><a href="https://fsspx.news/en/news/sspx-statistics-2025-56151">FSSPX.News: SSPX statistics 2025</a></li>
+<li><a href="https://infovaticana.com/en/2026/11/07/the-priestly-fraternity-of-saint-peter-exceeds-600-members-with-410-priests-and-an-average-age-of-39-years/">Infovaticana: FSSP statistics 2026</a></li>
+<li><a href="https://www.americamagazine.org/vatican-dispatch/2026/07/02/vatican-excommunicates-sspx-bishops-priests-and-some-lay-faithful/">America: the 2 Jul 2026 decree</a></li>
+<li><a href="https://www.ncronline.org/vatican/months-after-schism-vatican-upholds-excommunication-sspx-priests-laity">NCR: decree confirmed, 1 Dec 2026</a></li>
+</ul></section>
+<p class="foot">With compression on, the time axis has three scales: 1900 to 1960 heavily compressed, 1960 to 2010 compressed, and one year per division from 2010. Turn it off to see true proportions; the chart then scrolls sideways. The Society's four levels are its canonical standing toward Rome, not a measure of size. Ballini's date and Viganò's reconsecration are reported, not confirmed on the record.</p>
+</div>
+
+<script>
+const DATA = {"nodes":[
+{"i":0,"name":"Society of St Pius X (SSPX)","parents":[20],"fam":"trad","famLabel":"Traditionalist Catholic","start":1970,"t":1970.83,"startLabel":"1 Nov 1970","region":"Switzerland (Écône / Fribourg)","founder":"Abp Marcel Lefebvre","reason":"Erected as a pia unio by Bp Charrière of Fribourg to form priests in the traditional rite.","adh":"733 priests, 264 seminarians (Nov 2025)","notes":"Four bishops consecrated without mandate 30 Jun 1988; four more on 1 Jul 2026 against Pope Leo XIV's warning.","nations":["UK","Ireland","France","USA","Brazil","Mexico","Poland","Italy","Switzerland"],
+ "steps":[["1 Nov 1970","Erected; in good standing"],["6 May 1975","Approval withdrawn by Bp Mamie: irregular"],["22 Jul 1976","Lefebvre suspended a divinis"],["30 Jun 1988","Lefebvre, with Bp de Castro Mayer, consecrates Williamson, Fellay, Tissier de Mallerais and de Galarreta"],["1 Jul 1988","Lefebvre, de Castro Mayer and the four bishops declared excommunicated"],["21 Jan 2009","Excommunications remitted; Society remains irregular"],["1 Sep 2015","Faculties to hear confessions granted (made permanent 20 Nov 2016)"],["4 Apr 2017","Bishops permitted to delegate priests for SSPX marriages"],["1 Jul 2026","De Galarreta and Fellay consecrate Schreiber, Goldade, Poinsinet de Sivry and Hanappier"],["2 Jul 2026","DDF decree: Society in schism, six bishops excommunicated"],["1 Dec 2026","Pope Leo XIV confirms the decree"]]},
+{"i":1,"name":"Society of St Pius V (SSPV)","parents":[0],"fam":"sede","famLabel":"Sedevacantist","start":1983,"t":1983.32,"startLabel":"1983","region":"United States (North-East)","founder":"Fr Clarence Kelly and eight others ('the Nine')","reason":"Expelled 27 Apr 1983 for refusing the 1962 Missal (kept pre-1955 books), rejecting diocesan annulments, and opposing admission of priests ordained in the new rite","adh":"Five priories; chapels in 14 US states and Alberta","notes":"Sanborn, Cekada and Dolan later formed separate sedevacantist works. Led by William Jenkins since Kelly's death in 2023","nations":["USA"]},
+{"i":2,"name":"Priestly Fraternity of St Peter (FSSP)","parents":[0],"fam":"rome","famLabel":"Roman Catholic (regularised)","start":1988,"t":1988.54,"startLabel":"1988","region":"Switzerland / Germany","founder":"Fr Josef Bisig and c. 12 SSPX priests","reason":"Would not follow Lefebvre into the 1988 consecrations; erected 18 Jul 1988 under Ecclesia Dei","adh":"410 priests, 168 seminarians (Nov 2026)","notes":"Full canonical communion with Rome","nations":["UK","Ireland","France","USA","Mexico","Poland","Italy","Switzerland"]},
+{"i":3,"name":"Institute of the Good Shepherd (IBP)","parents":[0],"fam":"rome","famLabel":"Roman Catholic (regularised)","start":2006,"t":2006.69,"startLabel":"2006","region":"France (Bordeaux)","founder":"Fr Philippe Laguérie","reason":"Priests expelled from the SSPX accepted regularisation from Benedict XVI; erected 8 Sep 2006","adh":"c. 50 to 60 priests","notes":"Full canonical communion with Rome","nations":["France","Italy","Brazil","Poland"]},
+{"i":4,"name":"SSPX Resistance","parents":[0],"fam":"res","famLabel":"Resistance (Williamson)","start":2012,"t":2012.81,"startLabel":"2012","region":"England / international","founder":"Bp Richard Williamson","reason":"Opposition to Bp Fellay's pursuit of a canonical agreement (doctrinal preamble Apr 2012; six conditions Jul 2012). Williamson expelled 24 Oct 2012 for disobedience: Eleison Comments, unauthorised confirmations in Brazil, open letter demanding Fellay resign","adh":"A few dozen priests worldwide","notes":"Deliberately unstructured network of independent chapels. Williamson's house, Regina Martyrum, Broadstairs, founded 2015. He died 29 Jan 2025 at Margate. Funds were raised in the US through the St Marcel Initiative (2013), a non-profit trade name rather than a body of clergy","nations":["UK","Ireland","France","USA","Brazil","Mexico","Poland","Italy"]},
+{"i":5,"hidden":true,"name":"St Marcel Initiative","parents":[4],"fam":"res","famLabel":"Resistance (Williamson)","start":2013,"startLabel":"2013","region":"United States","founder":"Bp Williamson; David Allen White","reason":"Fundraising and publishing vehicle for Williamson's Resistance (Eleison Comments)","adh":"","notes":"US non-profit trade name; not a priestly society","nations":["USA"]},
+{"i":6,"name":"Dominicans of Avrillé","parents":[0],"fam":"res","famLabel":"Resistance (Williamson)","start":2014,"t":2014.45,"startLabel":"2014","region":"France (Avrillé)","founder":"Friary of La Haye-aux-Bonshommes","reason":"Broke with the SSPX after Fellay postponed the friary's June 2014 ordinations as a test of loyalty","adh":"One friary","notes":"Formerly an SSPX-affiliated community","nations":["France"]},
+{"i":7,"name":"Priestly Union Marcel Lefebvre (USML)","parents":[4,6],"fam":"res","famLabel":"Resistance (Williamson)","start":2014,"t":2014.8,"startLabel":"2014","region":"France (Avrillé)","founder":"French priests around Bp Williamson","reason":"Gathered 15 Jul 2014; Declaration of Catholic Fidelity signed 26 Oct 2014, forty years after Lefebvre's 1974 declaration","adh":"","notes":"Main French Resistance body","nations":["France"]},
+{"i":8,"name":"Society of the Apostles of Jesus and Mary (SAJM)","parents":[7],"fam":"res","famLabel":"Resistance (Williamson)","start":2016,"t":2016.64,"startLabel":"2016","region":"France (Avrillé)","founder":"Bp Jean-Michel Faure","reason":"Erected 22 Aug 2016 when priests asked for a superior and common rule; decree cites the 'betrayal' of the SSPX authorities. Name was Lefebvre's alternative title for the SSPX","adh":"","notes":"First structured society in the Resistance; seminary of St Louis-Marie Grignion de Montfort","nations":["France"]},
+{"i":9,"name":"Our Lady of Mount Carmel / SSPX-Marian Corps (Pfeiffer)","parents":[4],"fam":"pf","famLabel":"Resistance (Pfeiffer)","start":2012,"t":2012.9,"startLabel":"2012","region":"United States (Boston, Kentucky)","founder":"Fr Joseph Pfeiffer","reason":"Pfeiffer and Chazal expelled Sep 2012; worked with Williamson until the Mahopac conference, 28 Jun 2015, where Williamson said the New Mass could in exceptional cases build faith and cited eucharistic miracles. Pfeiffer and Hewko treated this as abandoning Lefebvre's line","adh":"Small","notes":"Seminary opened Oct 2013; hosted first Resistance retreat Dec 2012","nations":["USA","Mexico"]},
+{"i":10,"name":"SSPX-Marian Corps (Hewko)","parents":[9],"fam":"hw","famLabel":"Resistance (Hewko)","start":2019,"t":2019.12,"startLabel":"2019","region":"United States","founder":"Fr David Hewko; Fr Hugo Ruiz (Mexico)","reason":"Left OLMC Feb 2019 when Pfeiffer reintroduced 'Abp' Ambrose Moran, of doubtful Eastern orders, after a public dissociation of 7 Nov 2015","adh":"Small","notes":"Keeps the SSPX-MC title. Rejects Pfeiffer and Williamson's Broadstairs line, but in 2023 Hewko was in contact with Bp Faure, who encouraged him to found a US seminary. Has no bishop of its own; Hewko said in Oct 2023 'we're going to need a bishop' for his seminarians","nations":["USA","Mexico","UK"]},
+{"i":11,"name":"Bp Joseph Pfeiffer (OLMC episcopate)","parents":[9],"fam":"pf","famLabel":"Resistance (Pfeiffer)","start":2020,"t":2020.57,"startLabel":"2020","region":"United States (Boston, Kentucky)","founder":"Neal Webster (consecrator)","reason":"Consecrated 29 Jul 2020 by a Feeneyite, sedevacantist bishop of the Thuc line; essential form mispronounced; conditional repeat claimed 30 Jul without footage","adh":"","notes":"Denounced by Hewko and Ruiz (1 Aug 2020); validity disputed","nations":["USA"]},
+{"i":12,"name":"Williamson episcopal line","parents":[4],"fam":"bish","famLabel":"Resistance episcopal line","start":2015,"t":2015.21,"startLabel":"2015","region":"International","founder":"Bp Richard Williamson","reason":"One network, not a series of splits: the bishops co-operate (Faure and Tomás de Aquino assisted at Zendejas's consecration; Ballini co-consecrated Morgan) but have no common superior. Each consecration was without papal mandate and carried excommunication","adh":"Six bishops (plus one reported)","notes":"SSPX denounced the first as 'not at all comparable' to 1988","nations":["UK","Ireland","France","USA","Brazil","Poland","Italy"]},
+{"i":13,"name":"Bp Jean-Michel Faure","parents":[12],"fam":"bish","famLabel":"Resistance episcopal line","start":2015,"t":2015.21,"startLabel":"2015","region":"Brazil (Nova Friburgo)","founder":"Bp Williamson","reason":"Consecrated 19 Mar 2015 at the Monastery of the Holy Cross; Faure expelled from SSPX 2014","adh":"","notes":"Lefebvre had considered him in 1988; he declined. Founded SAJM","nations":["France"]},
+{"i":14,"name":"Bp Tomás de Aquino Ferreira da Costa","parents":[12],"fam":"bish","famLabel":"Resistance episcopal line","start":2016,"t":2016.21,"startLabel":"2016","region":"Brazil (Nova Friburgo)","founder":"Bp Williamson","reason":"Consecrated 19 Mar 2016; prior of the Holy Cross monastery","adh":"","notes":"","nations":["Brazil"]},
+{"i":15,"name":"Bp Gerardo Zendejas","parents":[12],"fam":"bish","famLabel":"Resistance episcopal line","start":2017,"t":2017.36,"startLabel":"2017","region":"United States (Vienna, Virginia)","founder":"Bp Williamson","reason":"Consecrated 11 May 2017 in Fr Ronald Ringrose's parish","adh":"","notes":"Diocese of Arlington issued a warning beforehand","nations":["USA"]},
+{"i":16,"name":"Bp Giacomo Ballini","parents":[12],"fam":"bish","famLabel":"Resistance episcopal line","start":2021,"t":2021.04,"startLabel":"2021","region":"Ireland (Cork chapels)","founder":"Bp Williamson","reason":"Consecrated privately, reportedly 14 Jan 2021; disclosed by Williamson at the turn of 2023","adh":"","notes":"No footage or witness list published","nations":["Ireland"]},
+{"i":17,"name":"Bp Paul Morgan","parents":[12],"fam":"bish","famLabel":"Resistance episcopal line","start":2022,"t":2022.12,"startLabel":"2022","region":"Ireland (Cork) / England","founder":"Bp Williamson; Bp Ballini co-consecrator","reason":"Consecrated in secret 14 Feb 2022; former SSPX District Superior of Great Britain, left SSPX 2017 over Rome's marriage-delegation arrangement","adh":"","notes":"Presided at Williamson's funeral, 26 Feb 2025; now based at Regina Martyrum House, Broadstairs","nations":["UK","Ireland"]},
+{"i":18,"name":"Bp Michał Stobnicki","parents":[12],"fam":"bish","famLabel":"Resistance episcopal line","start":2022,"t":2022.62,"startLabel":"2022","region":"Poland","founder":"Bp Williamson","reason":"Consecrated 15 Aug 2022","adh":"","notes":"","nations":["Poland"]},
+{"i":19,"name":"Abp Carlo Maria Viganò (conditional, reported)","parents":[12],"fam":"vig","famLabel":"Independent (Viganò)","start":2023,"t":2023.5,"startLabel":"c. 2023","region":"Italy","founder":"Bp Williamson (reported)","reason":"Reported conditional reconsecration in the old rite, implying doubt about the 1968 rite; rumoured mid-2023, reported Jan 2024; never confirmed on the record","adh":"","notes":"Declared excommunicated for schism by the DDF on 5 Jul 2024, on other grounds","nations":["Italy"]},
+{"i":20,"name":"Rome","parents":[],"fam":"rome","famLabel":"Roman Catholic","start":33,"startLabel":"c. AD 33","region":"Rome","founder":"Christ; St Peter","reason":"The Church from which the SSPX was erected in 1970. Every later standing on this chart is measured against it.","adh":"c. 1.4 billion","notes":"","nations":["UK","Ireland","France","USA","Mexico","Brazil","Poland","Italy","Switzerland"],
+ "steps":[["11 Oct 1962","Second Vatican Council opens"],["8 Dec 1965","Council closes"],["3 Apr 1969","Missale Romanum: new Mass promulgated"],["2 Jul 1988","Ecclesia Dei, after the Écône consecrations"],["7 Jul 2007","Summorum Pontificum frees the 1962 Missal"],["16 Jul 2021","Traditionis Custodes restricts it again"],["2 Jul 2026","DDF decree declares the SSPX in schism"],["1 Dec 2026","Leo XIV confirms the decree"]]},
+{"i":21,"name":"Abp Marcel Lefebvre","parents":[],"fam":"abp","famLabel":"Founder · life","start":1905,"startLabel":"29 Nov 1905","region":"Tourcoing, France","founder":"","reason":"Missionary bishop, Archbishop of Dakar and Superior General of the Holy Ghost Fathers before founding the SSPX.","adh":"","notes":"Died at Martigny, Switzerland, 25 Mar 1991. Buried at Écône.","nations":["France","Switzerland"],
+ "steps":[["29 Nov 1905","Born, Tourcoing"],["21 Sep 1929","Ordained priest, Lille"],["18 Sep 1947","Consecrated bishop; Vicar Apostolic of Dakar"],["14 Sep 1955","First Archbishop of Dakar"],["1962","Bishop of Tulle; Superior General of the Holy Ghost Fathers"],["1962 to 1965","Council Father at Vatican II"],["1 Nov 1970","Founds the SSPX"],["22 Jul 1976","Suspended a divinis"],["30 Jun 1988","Consecrates four bishops"],["25 Mar 1991","Dies, Martigny"]]},
+{"i":22,"name":"Transalpine Redemptorists (Papa Stronsay)","parents":[0],"fam":"sede","famLabel":"Sedevacantist (since 2026)","start":1988,"t":1988.59,"startLabel":"2 Aug 1988","region":"Isle of Sheppey, Kent; Papa Stronsay, Orkney, since 1999","founder":"Fr Michael Mary Sim","reason":"Founded as a traditionalist offshoot of the Redemptorists, aligned with the SSPX and set up with Lefebvre's blessing. Reconciled under Benedict XVI, then broke again over the post-conciliar popes.","adh":"Fifteen members at recognition (2012)","notes":"Consecrated by Pierre Roy, a sedevacantist bishop of the Thuc line. A remnant stayed with the SSPX in 2008. Three monks left and contacted Bp Gilbert in 2026.","nations":["UK","France"],
+ "steps":[["2 Aug 1988","Founded, Isle of Sheppey, Kent; aligned with the SSPX"],["1994","Moves to Joinville, France"],["31 May 1999","Buys Papa Stronsay; Golgotha Monastery"],["Jun 2008","Petitions Rome; Benedict XVI declares them in good standing"],["15 Aug 2012","Erected by Bp Gilbert of Aberdeen as the Sons of the Most Holy Redeemer"],["Oct 2025","Open letter against Traditionis Custodes; condemned by Bp Gilbert"],["May 2026","Letter declares the popes since Vatican II illegitimate"],["25 Jul 2026","Fr Michael Mary consecrated bishop; declared excommunicated by Bp Gilbert that evening"]]},
+{"i":23,"name":"Campos (St John Mary Vianney)","parents":[0],"fam":"rome","famLabel":"Roman Catholic (regularised)","start":1991,"t":1991.57,"startLabel":"1991","region":"Campos dos Goytacazes, Brazil","founder":"Priests of Bp Antônio de Castro Mayer; Bp Licínio Rangel","reason":"Bp de Castro Mayer co-consecrated at Écône in 1988 and was excommunicated with Lefebvre. After his death in April 1991, three SSPX bishops consecrated Licínio Rangel for his priests, tying Campos to the Society's line.","adh":"c. 38 priests; c. 30,000 faithful","notes":"Bp Fernando Rifan has been Apostolic Administrator since Dec 2002.","nations":["Brazil"],
+ "steps":[["30 Jun 1988","Bp de Castro Mayer co-consecrates at Écône"],["Apr 1991","Death of de Castro Mayer"],["1991","Rangel consecrated by three SSPX bishops"],["15 Aug 2001","Priests write to John Paul II"],["25 Dec 2001","John Paul II's letter receives them"],["18 Jan 2002","Personal Apostolic Administration erected"]]},
+{"i":24,"name":"Le Barroux (Abbey of Ste-Madeleine)","parents":[0],"fam":"rome","famLabel":"Roman Catholic (regularised)","start":1980,"t":1980.5,"startLabel":"1980","region":"Le Barroux, Vaucluse, France","founder":"Dom Gérard Calvet","reason":"A Benedictine community allied with Lefebvre, who ordained its monks. It would not follow him into the 1988 consecrations and was reconciled with Rome weeks later.","adh":"57 members, 26 priests (2014)","notes":"Dom Gérard died in 2008. Some monks left in 2002 for the Society's side.","nations":["France"],
+ "steps":[["1970s","Dom Gérard's community forms in the Vaucluse"],["1980","Building begins at Le Barroux"],["25 Jul 1988","Sanctions lifted; reconciled under Ecclesia Dei"],["18 Jun 1989","Canonical status granted"],["2 Jul 1989","Raised to an abbey; Dom Gérard first abbot"]]},
+{"i":25,"name":"St Gertrude the Great (Dolan and Cekada)","parents":[1],"fam":"sede","famLabel":"Sedevacantist","start":1989,"t":1989.3,"startLabel":"1989","region":"West Chester, Ohio, United States","founder":"Fr (later Bp) Daniel Dolan; Fr Anthony Cekada","reason":"Dolan left the SSPV in 1989, taking St Gertrude the Great parish with him. He later accepted Thuc-line orders, which the SSPV rejects.","adh":"","notes":"Dolan consecrated bishop 30 Nov 1993 by Mark Pivarunas (Thuc line); died 26 Apr 2022.","nations":["USA"]},
+{"i":26,"name":"Roman Catholic Institute (Sanborn)","parents":[1],"fam":"sede","famLabel":"Sedevacantist (sedeprivationist)","start":1995,"t":1995,"startLabel":"by 1995","region":"Florida, later Reading, Pennsylvania, United States","founder":"Bp Donald Sanborn","reason":"One of the Nine expelled from the SSPX in 1983. He went his own way from the SSPV and founded Most Holy Trinity Seminary in 1995. The exact date of the break is not firmly established.","adh":"","notes":"Consecrated bishop 19 Jun 2002 by Robert McKenna (Thuc line). Holds the Cassiciacum thesis (sedeprivationism).","nations":["USA"]}
+],
+"dates":[
+{"d":"29 Nov 1905","t":"Birth of Marcel Lefebvre, Tourcoing","k":"Trunk","n":["France"]},
+{"d":"21 Sep 1929","t":"Lefebvre ordained priest","k":"Trunk","n":["France"]},
+{"d":"18 Sep 1947","t":"Lefebvre consecrated bishop","k":"Trunk","n":["France"]},
+{"d":"11 Oct 1962","t":"Second Vatican Council opens","k":"Rome","n":[]},
+{"d":"8 Dec 1965","t":"Second Vatican Council closes","k":"Rome","n":[]},
+{"d":"3 Apr 1969","t":"Missale Romanum: new Mass promulgated","k":"Rome","n":[]},
+{"d":"1 Nov 1970","t":"SSPX erected at Fribourg","k":"Trunk","n":["Switzerland"]},
+{"d":"1980","t":"Dom Gérard's Benedictines begin building at Le Barroux","k":"Split","n":[]},
+{"d":"6 May 1975","t":"Approval withdrawn by Bp Mamie: Society irregular","k":"Rome","n":["Switzerland"]},
+{"d":"22 Jul 1976","t":"Lefebvre suspended a divinis","k":"Rome","n":[]},
+{"d":"27 Apr 1983","t":"The Nine expelled (origin of SSPV)","k":"Split","n":["USA"]},
+{"d":"5 May 1988","t":"Protocol with Ratzinger signed; withdrawn next day","k":"Rome","n":[]},
+{"d":"30 Jun 1988","t":"Écône consecrations: Williamson, Fellay, Tissier de Mallerais, de Galarreta","k":"Consecration","n":["Switzerland"]},
+{"d":"1 Jul 1988","t":"Excommunication declared by Card. Gantin; Ecclesia Dei follows 2 Jul","k":"Rome","n":[]},
+{"d":"18 Jul 1988","t":"FSSP erected","k":"Split","n":[]},
+{"d":"25 Jul 1988","t":"Le Barroux reconciled with Rome","k":"Rome","n":[]},
+{"d":"2 Aug 1988","t":"Transalpine Redemptorists founded, Isle of Sheppey, Kent","k":"Split","n":[]},
+{"d":"1989","t":"Dolan and St Gertrude the Great leave the SSPV","k":"Split","n":[]},
+{"d":"25 Mar 1991","t":"Death of Lefebvre, Martigny","k":"Trunk","n":["Switzerland"]},
+{"d":"1991","t":"Licínio Rangel consecrated for Campos by three SSPX bishops","k":"Consecration","n":[]},
+{"d":"30 Nov 1993","t":"Dolan consecrated by Mark Pivarunas (Thuc line)","k":"Consecration","n":[]},
+{"d":"1995","t":"Sanborn founds Most Holy Trinity Seminary","k":"Split","n":[]},
+{"d":"31 May 1999","t":"Transalpine Redemptorists settle on Papa Stronsay, Orkney","k":"Split","n":[]},
+{"d":"18 Jan 2002","t":"Campos reconciled: Apostolic Administration erected","k":"Rome","n":[]},
+{"d":"19 Jun 2002","t":"Sanborn consecrated by Robert McKenna (Thuc line)","k":"Consecration","n":[]},
+{"d":"8 Sep 2006","t":"IBP erected","k":"Split","n":["France"]},
+{"d":"7 Jul 2007","t":"Summorum Pontificum","k":"Rome","n":[]},
+{"d":"Jun 2008","t":"Transalpine Redemptorists reconciled under Benedict XVI","k":"Rome","n":[]},
+{"d":"21 Jan 2009","t":"Excommunications remitted; Society still irregular","k":"Rome","n":[]},
+{"d":"Apr 2012","t":"Letter of the three bishops to Fellay (leaked May); doctrinal preamble sent to Rome","k":"Resistance","n":[]},
+{"d":"Jul 2012","t":"General Chapter sets six conditions","k":"Trunk","n":[]},
+{"d":"Aug 2012","t":"Williamson confirms at Nova Friburgo without permission","k":"Resistance","n":["Brazil"]},
+{"d":"15 Aug 2012","t":"Sons of the Most Holy Redeemer erected by Bp Gilbert","k":"Rome","n":[]},
+{"d":"Sep 2012","t":"Pfeiffer and Chazal expelled","k":"Resistance","n":["USA"]},
+{"d":"24 Oct 2012","t":"Williamson expelled","k":"Resistance","n":[]},
+{"d":"Dec 2012","t":"First Resistance retreat, Boston, Kentucky","k":"Resistance","n":["USA"]},
+{"d":"2013","t":"St Marcel Initiative set up; OLMC seminary opened (Oct)","k":"Resistance","n":["USA"]},
+{"d":"15 Jul 2014","t":"Avrillé gathering of French priests","k":"Resistance","n":["France"]},
+{"d":"26 Oct 2014","t":"Declaration of Catholic Fidelity (USML)","k":"Resistance","n":["France"]},
+{"d":"19 Mar 2015","t":"Faure consecrated; Williamson excommunicated again","k":"Consecration","n":["Brazil","France"]},
+{"d":"2015","t":"Regina Martyrum House, Broadstairs, founded by Williamson","k":"Resistance","n":["UK"]},
+{"d":"28 Jun 2015","t":"Mahopac conference: Williamson-Pfeiffer rupture","k":"Split","n":["USA"]},
+{"d":"1 Sep 2015","t":"SSPX priests granted faculties to hear confessions","k":"Rome","n":[]},
+{"d":"7 Nov 2015","t":"OLMC dissociates from Moran","k":"Resistance","n":["USA"]},
+{"d":"19 Mar 2016","t":"Tomás de Aquino consecrated","k":"Consecration","n":["Brazil"]},
+{"d":"22 Aug 2016","t":"SAJM erected at Avrillé","k":"Split","n":["France"]},
+{"d":"20 Nov 2016","t":"Confession faculties made permanent","k":"Rome","n":[]},
+{"d":"4 Apr 2017","t":"Bishops permitted to delegate priests for SSPX marriages","k":"Rome","n":[]},
+{"d":"11 May 2017","t":"Zendejas consecrated","k":"Consecration","n":["USA"]},
+{"d":"2017","t":"Morgan leaves the SSPX over the marriage arrangement","k":"Resistance","n":["UK"]},
+{"d":"11 Jul 2018","t":"Pagliarani elected SSPX Superior General","k":"Trunk","n":[]},
+{"d":"Feb 2019","t":"Hewko leaves OLMC over Moran","k":"Split","n":["USA"]},
+{"d":"29 Jul 2020","t":"Pfeiffer consecrated by Neal Webster","k":"Consecration","n":["USA"]},
+{"d":"14 Jan 2021","t":"Ballini consecrated (reported)","k":"Consecration","n":["Ireland"]},
+{"d":"16 Jul 2021","t":"Traditionis Custodes","k":"Rome","n":[]},
+{"d":"14 Feb 2022","t":"Morgan consecrated, Cork","k":"Consecration","n":["UK","Ireland"]},
+{"d":"26 Apr 2022","t":"Death of Bp Dolan","k":"Split","n":[]},
+{"d":"15 Aug 2022","t":"Stobnicki consecrated, Poland","k":"Consecration","n":["Poland"]},
+{"d":"Jan 2024","t":"Viganò conditional reconsecration reported","k":"Consecration","n":["Italy"]},
+{"d":"5 Jul 2024","t":"Viganò declared excommunicated","k":"Rome","n":["Italy"]},
+{"d":"29 Jan 2025","t":"Death of Williamson, Margate","k":"Resistance","n":["UK"]},
+{"d":"26 Feb 2025","t":"Williamson's funeral; Bp Morgan presides","k":"Resistance","n":["UK"]},
+{"d":"Oct 2025","t":"Papa Stronsay open letter condemned by Bp Gilbert","k":"Split","n":[]},
+{"d":"May 2026","t":"Papa Stronsay letter declares the post-conciliar popes illegitimate","k":"Split","n":[]},
+{"d":"1 Jul 2026","t":"SSPX consecrates four bishops (Schreiber, Goldade, Poinsinet de Sivry, Hanappier)","k":"Consecration","n":["Switzerland"]},
+{"d":"2 Jul 2026","t":"DDF decree: SSPX in schism; six bishops excommunicated","k":"Rome","n":[]},
+{"d":"25 Jul 2026","t":"Fr Michael Mary consecrated on Papa Stronsay; declared excommunicated","k":"Consecration","n":[]},
+{"d":"1 Dec 2026","t":"Leo XIV confirms the decree","k":"Rome","n":[]}
+]};
+
+const N=DATA.nodes, NS="http://www.w3.org/2000/svg";
+const FAM={abp:"Abp Lefebvre (life)",rome:"Rome and bodies in communion",trad:"SSPX",sede:"Sedevacantist",res:"Resistance (Williamson)",pf:"Resistance (Pfeiffer)",hw:"Resistance (Hewko)",bish:"Resistance episcopal line"};
+document.getElementById("legend").innerHTML=Object.entries(FAM).map(([k,v])=>`<span class="k-${k}"><i style="background:var(--c)"></i>${v}</span>`).join("");
+
+let LINEAR=false; try{LINEAR=localStorage.getItem("rft-scale")==="linear"}catch(e){}
+let groups={}, STICKY=[];
+/* labels that slide to stay on screen while their line is still in view */
+function updateSticky(){
+  const svgEl=document.querySelector("#chart svg"); if(!svgEl) return;
+  const sr=svgEl.getBoundingClientRect(), cr=document.getElementById("chart").getBoundingClientRect();
+  if(!sr.width) return;
+  const k=svgEl.viewBox.baseVal.width/sr.width, visL=Math.max(0,cr.left-sr.left)*k;
+  STICKY.forEach(it=>{
+    if(it.w==null){const b=it.els[0].getBBox(); it.w=b.width; it.left0=b.x;}
+    let d=Math.max(0,visL+8-it.left0); d=Math.min(d,Math.max(0,it.cap-it.w-6-it.left0));
+    it.els.forEach((e,i)=>{e.setAttribute("x",it.x0[i]+d); if(it.hide) e.style.visibility=d>0?"visible":"hidden"});
+  });
+}
+function tog(id,c,on){(groups[id]||[]).forEach(g=>g.classList.toggle(c,on))}
+function draw(){
+const chartEl=document.getElementById("chart"); chartEl.innerHTML=""; STICKY=[];
+/* scale: 1900-1960 = 12%, 1960-2010 = 28%, 2010-2027.2 = 60% */
+const W=LINEAR?3400:1100, LEFT=20, RIGHT=W-20, SPAN=RIGHT-LEFT, END=2027.2;
+const S1=LEFT+SPAN*0.12, S2=LEFT+SPAN*0.40;
+function x(y){ if(LINEAR) return LEFT+(y-1900)/(END-1900)*SPAN; if(y<=1960) return LEFT+(y-1900)/60*(S1-LEFT); if(y<=2010) return S1+(y-1960)/50*(S2-S1); return S2+(y-2010)/(END-2010)*(RIGHT-S2) }
+const tx=n=>x(n.t||n.start);
+
+const ABP_Y=62, ROME_Y=118;
+const LANES=[24,2,23,3,22];
+const LANE_Y={}; LANES.forEach((id,i)=>LANE_Y[id]=ROME_Y+13+i*23);
+const LV0=ROME_Y+13+LANES.length*23+20, LV=[LV0,LV0+24,LV0+48,LV0+72];
+const LVL=["IN GOOD STANDING","IRREGULAR","BISHOPS EXCOMMUNICATED","DECLARED IN SCHISM"];
+const KINKS=[[1975.35,1,"1975 suppressed"],[1988.5,2,"1988 excommunicated"],[2009.05,1,"2009 remitted"],[2026.5,3,"2 Jul 2026 schism"]];
+const ROW=31, CH0=LV[3]+46;
+const ORDER=[1,24,22,23,25,26,6,4,7,8,9,10,11,12,19];
+const BISH=[13,14,15,16,17,18], SH={13:"Faure",14:"Tomás de Aquino",15:"Zendejas",16:"Ballini",17:"Morgan",18:"Stobnicki"};
+const row={20:ROME_Y,21:ABP_Y}; let yy=CH0; ORDER.forEach(id=>{if(id===12)yy+=12; row[id]=yy; yy+=ROW+(id===12?14:0)});
+const H=yy+16;
+
+/* Society path points */
+const P=[[x(1970.83),LV[0]]]; let lv=0;
+KINKS.forEach(([t,l])=>{P.push([x(t),LV[lv]]);P.push([x(t)+7,LV[l]]);lv=l});
+P.push([x(END),LV[lv]]);
+function pathY(px){ for(let i=1;i<P.length;i++){const [x1,y1]=P[i-1],[x2,y2]=P[i]; if(px<=x2){return x2===x1?y2:y1+(y2-y1)*(px-x1)/(x2-x1)}} return P[P.length-1][1] }
+row[0]=LV[0];
+
+const svg=document.createElementNS(NS,"svg");
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("width",W); svg.style.width=LINEAR?W+"px":"100%"; svg.style.minWidth=LINEAR?W+"px":"900px"; svg.style.height="auto";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function txt(p,a,s){const e=el("text",a,p);e.textContent=s;return e}
+
+/* layers, bottom to top */
+const gGrid=el("g",{class:"grid"}), gHit=el("g",{}), gLine=el("g",{class:"lines"}), gText=el("g",{class:"txt"});
+
+/* Vatican II band */
+el("rect",{class:"v2band",x:x(1962.78),y:40,width:x(1965.94)-x(1962.78),height:H-62},gGrid);
+[1900,1920,1940,1960,1970,1980,1990,2000,2010,2012,2014,2016,2018,2020,2022,2024,2026].forEach(y=>{
+  el("line",{x1:x(y),x2:x(y),y1:40,y2:H-22,"stroke-dasharray":(y>2010||y<1960)?"2 4":"none"},gGrid);
+  txt(gGrid,{x:x(y),y:H-8,"text-anchor":"middle"},y);
+  txt(gGrid,{x:x(y),y:32,"text-anchor":"middle"},y);
+});
+const era=el("g",{class:"era"});
+(LINEAR?[[1900,END,"TRUE PROPORTIONS · SCROLL SIDEWAYS"]]:[[1900,1960,"1900 TO 1960"],[1960,2010,"COMPRESSED"],[2010,END,"ONE YEAR PER DIVISION"]]).forEach(([a,b,l])=>txt(era,{x:(x(a)+x(b))/2,y:14,"text-anchor":"middle"},l));
+(LINEAR?[]:[S1,S2]).forEach(s=>el("line",{x1:s,x2:s,y1:5,y2:20,stroke:"var(--rubric)","stroke-width":2},era));
+txt(gText,{class:"v2lab",x:(x(1962.78)+x(1965.94))/2,y:50,"text-anchor":"middle"},"VATICAN II");
+
+/* Society level guides and labels */
+LV.forEach((y,i)=>{ el("line",{class:"guide",x1:S1,x2:RIGHT,y1:y,y2:y},gGrid); 
+  const segs=[]; for(let j=0;j<P.length-1;j++) if(P[j][1]===y&&P[j+1][1]===y) segs.push([P[j][0],P[j+1][0]]);
+  segs.forEach(([a,b],k)=>stick([txt(gText,{class:"lvl",x:k?a:LEFT,y:y+3},LVL[i])],b,k>0)) });
+
+groups={};
+function stick(els,cap,hide){els=els.filter(Boolean); if(hide) els.forEach(e=>e.style.visibility="hidden"); STICKY.push({els,cap,hide,x0:els.map(e=>+e.getAttribute("x")),w:null,left0:0})}
+function mk(id){const gh=el("g",{class:"br",tabindex:0,role:"button"},gHit), gl=el("g",{class:"br"},gLine), gt=el("g",{class:"br txt"},gText);
+  groups[id]=[gh,gl,gt]; gh.setAttribute("aria-label",N[id].name);
+  [gh,gt].forEach(g=>g.addEventListener("click",()=>select(id)));
+  gh.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(id)}});
+  return {gh,gl,gt};}
+
+
+/* Lefebvre: floating, unconnected */
+{ const {gh,gl,gt}=mk(21), col="var(--f-abp)", a=x(1905.91), b=x(1991.23);
+  el("rect",{class:"hit",x:LEFT-6,y:ABP_Y-16,width:W-LEFT,height:34,rx:3},gh);
+  el("line",{x1:a,x2:b,y1:ABP_Y,y2:ABP_Y,stroke:col,"stroke-width":3},gl);
+  [a,b].forEach(v=>el("line",{x1:v,x2:v,y1:ABP_Y-6,y2:ABP_Y+6,stroke:col,"stroke-width":2},gl));
+  [[1929.72,"Ordained priest 1929"],[1947.71,"Consecrated bishop 1947"],[1955.7,"Archbishop of Dakar 1955"],[1962.78,"Council Father, Vatican II"],[1970.83,"Founds the SSPX 1970"],[1976.55,"Suspended 1976"],[1988.5,"Consecrates four bishops 1988"]]
+   .forEach(([t,l])=>{const c=el("circle",{cx:x(t),cy:ABP_Y,r:3.2,fill:"var(--sheet)",stroke:col,"stroke-width":1.6},gl);el("title",{},c).textContent=l});
+  stick([txt(gt,{class:"lab",x:a,y:ABP_Y+20},"Abp Marcel Lefebvre"),txt(gt,{class:"yr",x:a+128,y:ABP_Y+20},"1905 to 1991")],b+60);
+}
+
+/* Rome */
+{ const {gh,gl,gt}=mk(20), col="var(--f-rome)";
+  /* one even channel: Rome plus the lanes beneath it, full width */
+  el("rect",{class:"hit",x:LEFT-6,y:ROME_Y-5,width:W-LEFT,height:LANE_Y[22]-ROME_Y+25,rx:3},gh);
+  /* the Society's years in good standing (1970 to 1975) belong to Rome's highlight */
+  el("rect",{class:"hit",x:x(1970.83)-12,y:LANE_Y[22]+20,width:x(1975.35)-x(1970.83)+22,height:LV[0]-LANE_Y[22]-8,rx:3,style:"pointer-events:none"},gh);
+  el("line",{x1:LEFT,x2:x(END),y1:ROME_Y,y2:ROME_Y,stroke:col,"stroke-width":7,"stroke-linecap":"round"},gl);
+  stick([txt(gt,{class:"lab",x:LEFT,y:ROME_Y-21},"Rome")],x(END));
+  [[1969.25,"New Mass 1969","start"],[2007.51,"Summorum Pontificum 2007","middle"],[2021.54,"Traditionis Custodes 2021","middle"]].forEach(([t,l,an])=>{
+    el("circle",{cx:x(t),cy:ROME_Y,r:3,fill:"var(--sheet)"},gl);
+    txt(gt,{class:"ann",x:an==="start"?x(t)+4:x(t),y:ROME_Y-9,"text-anchor":an},l)});
+}
+
+/* Society: kinked line */
+{ const {gh,gl,gt}=mk(0), col="var(--f-trad)", x0=x(1970.83);
+  el("rect",{class:"hit",x:S1,y:LV[0]-12,width:RIGHT-S1+6,height:LV[3]-LV[0]+24,rx:3},gh);
+  el("path",{d:`M${x0} ${ROME_Y} V${LV[0]}`,fill:"none",stroke:col,"stroke-width":1.6},gl);
+  el("path",{d:"M"+P.map(p=>p.join(" ")).join(" L"),fill:"none",stroke:col,"stroke-width":6,"stroke-linejoin":"round","stroke-linecap":"round"},gl);
+  el("circle",{cx:x0,cy:LV[0],r:6,fill:col,stroke:"var(--sheet)","stroke-width":1.5},gl);
+  [[1976.55,"Lefebvre suspended a divinis, 22 Jul 1976"],[2015.67,"Confession faculties granted, 1 Sep 2015"],[2017.26,"Marriage delegation permitted, 4 Apr 2017"]]
+   .forEach(([t,l])=>{const c=el("circle",{cx:x(t),cy:pathY(x(t)),r:2.6,fill:"var(--sheet)"},gl);el("title",{},c).textContent=l});
+  /* the Society's own consecrations */
+  [[1988.49,"4 bishops 1988"],[2026.49,"4 bishops 2026"]].forEach(([t,l])=>{ const cx=x(t)-2, cy=pathY(cx);
+    el("circle",{cx,cy,r:5.5,fill:"var(--f-bish)",stroke:"var(--sheet)","stroke-width":1.8},gl);
+    txt(gt,{class:"ann",x:cx-8,y:cy-9,"text-anchor":"end",style:"font-size:10.5px;fill:var(--ink)"},l); });
+  txt(gt,{class:"yr",x:x0+8,y:LV[0]-9},"1970");
+  stick([txt(gt,{class:"lab",x:x(2010.3),y:LV[1]-8},"Society of St Pius X (SSPX)")],x(2026.5));
+  KINKS.forEach(([t,l,lab],i)=>{ const last=i===KINKS.length-1;
+    txt(gt,{class:"ann",x:last?x(t)-6:x(t)+10,y:LV[l]+14,"text-anchor":last?"end":"start"},lab) });
+}
+
+/* Bodies that returned to communion run in lanes beneath Rome. Segments: [year, "row"|"lane", x nudge] */
+const RET={
+  2:{segs:[[1988.54,"lane",0]],names:{lane:"Priestly Fraternity of St Peter (FSSP)"},years:["1988"]},
+  3:{segs:[[2006.69,"lane",0]],names:{lane:"Institute of the Good Shepherd (IBP)"},years:["2006"]},
+  23:{segs:[[1991.57,"row",0],[2002.05,"lane",0]],dash:true,names:{row:"Campos priests (de Castro Mayer)",lane:"Campos: Apostolic Administration of St John Mary Vianney"},years:["1991","2002"]},
+  24:{segs:[[1980.5,"row",0],[1988.56,"lane",-8]],dash:true,names:{row:"Le Barroux Benedictines",lane:"Abbey of Ste-Madeleine, Le Barroux"},years:["1980","1988"]},
+  22:{segs:[[1988.59,"row",9],[2008.45,"lane",0],[2026.56,"row",9]],names:{row:"Transalpine Redemptorists",lane:"Sons of the Most Holy Redeemer (Papa Stronsay)"},years:["1988","2008"]}
+};
+Object.entries(RET).forEach(([k,r])=>{
+  const id=+k, n=N[id], {gh,gl,gt}=mk(id);
+  let px=x(r.segs[0][0])+r.segs[0][2], py=pathY(px), seenLane=false;
+  el("circle",{cx:px,cy:py,r:4.5,fill:r.dash?"var(--sheet)":"var(--f-rome)",stroke:r.dash?"var(--f-trad)":"var(--sheet)","stroke-width":r.dash?2:1.5},gl);
+  r.segs.forEach(([t,kind,dx],i)=>{
+    const xi=x(t)+dx, ty=kind==="lane"?LANE_Y[id]:row[id];
+    const xe=i<r.segs.length-1?x(r.segs[i+1][0])+r.segs[i+1][2]:x(END);
+    const col=kind==="lane"?"var(--f-rome)":(seenLane?"var(--f-sede)":"var(--f-trad)");
+    if(kind==="lane") seenLane=true;
+    const up=ty<py, c=up?6:-6;
+    el("path",{d:`M${xi} ${py} V${ty+c} Q${xi} ${ty} ${xi+6} ${ty} H${xe}`,fill:"none",stroke:col,"stroke-width":kind==="lane"?4:3.5,"stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":(i===0&&r.dash)?"4 4":"none"},gl);
+    el("rect",{class:"hit",x:xi-7,y:Math.min(py,ty),width:14,height:Math.abs(py-ty),rx:2},gh);
+    el("rect",{class:"hit",x:xi-7,y:ty-6,width:xe-xi+14,height:kind==="lane"?23:14,rx:2},gh);
+    if(i>0) el("circle",{cx:xi,cy:ty,r:3.5,fill:"var(--sheet)",stroke:col,"stroke-width":2},gl);
+    if(kind==="lane"){
+      stick([txt(gt,{class:"lab",x:xi+12,y:ty+14,style:"font-size:11.5px"},r.names.lane)],xe);
+      txt(gt,{class:"yr",x:xi-6,y:ty+4,"text-anchor":"end"},r.years[i]);
+    } else if(!seenLane){
+      stick([txt(gt,{class:"lab",x:xi-10,y:ty-6,"text-anchor":"end"},r.names.row),txt(gt,{class:"yr",x:xi-10,y:ty+14,"text-anchor":"end"},r.years[i])],xe);
+    } else {
+      txt(gt,{class:"ann",x:xi-8,y:ty+4,"text-anchor":"end"},"25 Jul 2026: bishop consecrated, excommunicated");
+    }
+    px=xi; py=ty;
+  });
+});
+
+/* Branches */
+ORDER.filter(id=>!RET[id]).forEach(id=>{
+  const n=N[id], y=row[id], x0=tx(n), col=`var(--f-${n.fam})`, vig=id===19;
+  const {gh,gl,gt}=mk(id);
+  el("rect",{class:"hit",x:LEFT-6,y:y-ROW/2+1,width:W-LEFT,height:ROW-2,rx:3},gh);
+  n.parents.forEach((p,pi)=>{
+    const py=p===0?pathY(x0):row[p];
+    el("path",{d:`M${x0} ${py} V${y-6} Q${x0} ${y} ${x0+6} ${y}`,fill:"none",stroke:col,"stroke-width":1.6,"stroke-dasharray":vig?"2 4":(pi?"3 3":"none"),opacity:.85},gl);
+  });
+  el("line",{x1:x0,x2:x(END),y1:y,y2:y,stroke:col,"stroke-width":4,"stroke-linecap":"round","stroke-dasharray":vig?"1 7":"none"},gl);
+  if(id!==12) el("circle",{cx:x0,cy:y,r:5,fill:col,stroke:"var(--sheet)","stroke-width":1.5},gl);
+  const late=x0>RIGHT-285||id===12||id===1||id===25||id===26;
+  stick([txt(gt,{class:"lab",x:late?x0-10:x0+10,y:y-6,"text-anchor":late?"end":"start"},id===12?"Williamson's bishops":n.name),
+    id!==12?txt(gt,{class:"yr",x:late?x0-10:x0+10,y:y+14,"text-anchor":late?"end":"start"},n.startLabel):null],x(END));
+  if(id===4){ const mx=x(2015.5);
+    el("rect",{x:mx-4.5,y:y-4.5,width:9,height:9,fill:"var(--sheet)",stroke:col,"stroke-width":2},gl);
+    txt(gt,{class:"ann",x:mx+9,y:y+14},"Regina Martyrum House, Broadstairs, 2015"); }
+  if(id===12) BISH.forEach((b,k)=>{ const bx=tx(N[b]), g=mk(b), dy=[17,-9,17,-9,17,-20][k];
+    el("circle",{class:"hit",cx:bx,cy:y,r:10},g.gh);
+    el("circle",{cx:bx,cy:y,r:5.5,fill:col,stroke:"var(--sheet)","stroke-width":1.8},g.gl);
+    txt(g.gt,{class:"ann",x:bx,y:y+dy,"text-anchor":"middle",style:"font-size:10.5px;fill:var(--ink)"},SH[b]); });
+});
+document.getElementById("chart").appendChild(svg); requestAnimationFrame(updateSticky);
+}
+draw();
+{let raf=0; const sch=()=>{if(!raf) raf=requestAnimationFrame(()=>{raf=0;updateSticky()})};
+ document.getElementById("chart").addEventListener("scroll",sch,{passive:true}); window.addEventListener("resize",sch);}
+
+
+function lineage(id){const s=new Set([id]);let q=[id];while(q.length){const c=q.pop();N[c].parents.forEach(p=>{if(!s.has(p)){s.add(p);q.push(p)}})}
+  const down=i=>N.filter(n=>n.parents.includes(i)).forEach(c=>{if(!s.has(c.i)){s.add(c.i);down(c.i)}});down(id);return s}
+const esc=s=>{const d=document.createElement("div");d.textContent=s;return d.innerHTML};
+const det=document.getElementById("detail");
+const STEPH={0:"Standing toward Rome",21:"Life",22:"History",23:"History",20:"Markers"};
+let cur=null;
+function clearSel(){
+  cur=null;
+  Object.keys(groups).forEach(k=>{tog(+k,"sel",false);tog(+k,"dim",false)});
+  document.querySelectorAll(".mi").forEach(b=>b.setAttribute("aria-pressed","false"));
+  det.className="detail k-trad";
+  det.innerHTML=`<div class="kind">Nothing selected</div><h3>Choose a line</h3><p>Click any line, dot or name for its dates, founder and the reason for the split. Click it again, press Esc, or click an empty part of the chart to clear it.</p>`;
+  try{localStorage.setItem("rft-sel","none")}catch(e){}
+}
+function select(id,fromList){
+  if(id===null||id===undefined||(id===cur&&!fromList)){clearSel();return}
+  cur=id; const n=N[id], keep=lineage(id);
+  Object.keys(groups).forEach(k=>{tog(+k,"sel",+k===id);tog(+k,"dim",!keep.has(+k))});
+  document.querySelectorAll(".mi").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.id===id)));
+  det.className="detail k-"+n.fam;
+  const kids=N.filter(c=>c.parents.includes(id)&&!c.hidden);
+  const facts=[["Start",n.startLabel]];
+  if(n.parents.length) facts.push(["Parent",n.parents.map(p=>N[p].name).join("; ")]);
+  facts.push(["Region",n.region]);
+  if(n.founder) facts.push([n.i===20?"Founded":"Founder",n.founder]);
+  if(n.adh) facts.push(["Size",n.adh]);
+  det.innerHTML=`<div class="kind">${esc(n.famLabel)}</div><h3>${esc(n.name)}</h3>
+  <dl class="facts">${facts.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+  <div class="why"><h4>${n.parents.length&&n.i!==0?"Reason for split":"Origin"}</h4><p>${esc(n.reason)}</p></div>
+  ${n.steps?`<div><h4>${STEPH[n.i]||"Markers"}</h4><ol class="steps">${n.steps.map(([d,t])=>`<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("")}</ol></div>`:""}
+  ${n.notes?`<div><h4>Notes</h4><p>${esc(n.notes)}</p></div>`:""}
+  ${kids.length?`<div><h4>Branches</h4><div class="links">${kids.map(c=>`<button data-go="${c.i}">${esc(c.name)}</button>`).join("")}</div></div>`:""}`;
+  det.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>select(+b.dataset.go)));
+  if(fromList) det.scrollIntoView({behavior:"smooth",block:"start"});
+  try{localStorage.setItem("rft-sel",id)}catch(e){}
+}
+
+/* phone list */
+const ML=[[21,0],[20,0],[24,1],[2,1],[23,1],[3,1],[22,1],[0,1],[1,2],[25,3],[26,3],[6,2],[4,2],[7,3],[8,4],[9,3],[10,4],[11,4],[12,3],[13,4],[14,4],[15,4],[16,4],[17,4],[18,4],[19,4]];
+const ml=document.getElementById("mlist");
+ml.innerHTML=ML.map(([id,d])=>{const n=N[id];return `<button class="mi k-${n.fam}" id="mi-${id}" data-id="${id}" style="margin-left:${d*14}px" aria-pressed="false"><span class="mn">${esc(n.name)}</span><span class="my">${esc(n.startLabel)}</span></button>`}).join("");
+ml.querySelectorAll(".mi").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.id; if(i===cur) clearSel(); else select(i,true)}));
+document.getElementById("chart").addEventListener("click",e=>{if(!e.target.closest(".br")) clearSel()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur!==null) clearSel()});
+
+const TK={Trunk:"trad",Rome:"rome",Split:"sede",Resistance:"res",Consecration:"bish"};
+let filt="All"; const chips=document.getElementById("chips");
+["All","Split","Resistance","Consecration","Trunk","Rome"].forEach(v=>{const b=document.createElement("button");b.className="chip";b.id="c-"+v;b.textContent=v==="Trunk"?"Society":v;
+  b.setAttribute("aria-pressed",v===filt);b.onclick=()=>{filt=v;chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));reg()};chips.appendChild(b)});
+function reg(){document.getElementById("register").innerHTML=DATA.dates.filter(d=>filt==="All"||d.k===filt)
+  .map(d=>`<li class="ev k-${TK[d.k]}"><span class="d">${esc(d.d)}</span><i class="m"></i><span>${esc(d.t)}</span></li>`).join("")}
+reg();
+function seg(elId,opts,val,on){const box=document.getElementById(elId);
+  opts.forEach(([v,l])=>{const b=document.createElement("button");b.className="chip";b.id=elId+"-"+v;b.textContent=l;b.setAttribute("aria-pressed",String(v===val));
+    b.onclick=()=>{box.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));on(v)};box.appendChild(b)})}
+seg("scale",[["comp","Compressed"],["linear","True proportions"]],LINEAR?"linear":"comp",v=>{LINEAR=v==="linear";
+  try{localStorage.setItem("rft-scale",v)}catch(e){} draw(); {const c0=cur; cur=null; if(c0===null) clearSel(); else select(c0);} const c=document.getElementById("chart"); c.scrollLeft=LINEAR?c.scrollWidth:0});
+let theme=null; try{theme=localStorage.getItem("rft-theme")}catch(e){}
+if(theme!=="light"&&theme!=="dark") theme=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+document.documentElement.setAttribute("data-theme",theme);
+seg("theme",[["light","Light"],["dark","Dark"]],theme,v=>{document.documentElement.setAttribute("data-theme",v);try{localStorage.setItem("rft-theme",v)}catch(e){}});
+
+/* who-refuses-whom matrix */
+const MG=[["rome","Rome","k-rome"],["sspx","SSPX","k-trad"],["wil","Williamson line","k-bish"],["pf","Pfeiffer","k-pf"],["hw","Hewko and Ruiz","k-hw"],["sspv","SSPV","k-sede"],["thuc","SGG and RCI (Thuc line)","k-sede"]];
+const DEC="Since the DDF decree of 2 Jul 2026 (confirmed by Leo XIV on 1 Dec 2026) the SSPX is in schism; its ministers celebrate unlawfully, and confessions and marriages before them are invalid.";
+const OUT="Outside communion: celebrates without mandate or jurisdiction.";
+const UNA="Their Masses name the reigning pope in the Canon (\"una cum\"), whom sedevacantists hold is not pope.";
+const MR=[
+ ["rome","sspx","s",DEC,"Documented: DDF decree","Schism decree, 2026"],["rome","wil","s",OUT,"Canon law","Illicit consecrations"],["rome","pf","s",OUT,"Canon law","Illicit; Webster line"],["rome","hw","s",OUT,"Canon law","No mission"],["rome","sspv","s",OUT,"Canon law","Sedevacantist"],["rome","thuc","s",OUT,"Canon law","Sedevacantist; Thuc line"],
+ ["sspx","wil","s","Set up against the Society without jurisdiction; attendance not encouraged.","General practice","Rival chapels"],["sspx","pf","s","Set up against the Society without jurisdiction; attendance not encouraged.","General practice","Rival chapels"],["sspx","hw","s","Set up against the Society without jurisdiction; attendance not encouraged.","General practice","Rival chapels"],
+ ["wil","rome","r","Avoided as a rule, not absolutely. Williamson at Mahopac, 28 Jun 2015: \"stay away from the Novus Ordo Mass. But, exceptionally...\". He did not deny its validity.","Documented: Mahopac conference","New Mass, with exceptions"],
+ ["wil","sspx","s","The Resistance exists as the alternative to the Society after 2012, and in practice its faithful avoid Society chapels. No blanket ban from Williamson himself has been found.","Practice; no formal ban found","\"Neo-SSPX\""],
+ ["wil","pf","v","Pfeiffer's 2020 consecration by Neal Webster had the essential form mangled on video, and the repeat was unfilmed, so his ordinations are doubtful. Also his reintroduction of Ambrose Moran.","Documented","Doubtful consecration"],
+ ["wil","hw","i","Hewko's orders are not in doubt. He is treated as having cut himself off, with no bishop and no succession.","Inferred from the split; no formal statement found","Cut off, no bishop"],
+ ["pf","rome","s","Absolute: the New Mass is never to be attended.","Documented","New Mass"],["pf","sspx","s","Absolute: the Society is treated as compromised since 2012.","Documented","Compromised since 2012"],
+ ["pf","wil","s","Broke with Williamson after Mahopac in 2015 over his allowing exceptions for the New Mass.","Documented","Mahopac, 2015"],
+ ["hw","rome","s","Absolute, as with Pfeiffer: the New Mass is never to be attended.","Documented: The Recusant","New Mass"],["hw","sspx","s","Absolute: the Society is treated as compromised since 2012.","Documented: The Recusant","Compromised since 2012"],
+ ["hw","wil","s","Williamson's Broadstairs line only, over the Mahopac remarks and the Novus Ordo miracles (the \"fake Resistance\"). Not applied to Bp Faure, with whom Hewko was in contact in 2023.","Documented: The Recusant; Hewko sermon, 15 Oct 2023","Broadstairs, not Faure"],
+ ["hw","pf","vs","Fr Ruiz, 1 Aug 2020: the faithful should \"distance themselves from all contact with Father Pfeiffer\" after the Webster consecration. Hewko left OLMC in Feb 2019 over Moran.","Documented: Ruiz statement; Hewko sermons","Webster and Moran"],
+ ["sspv","sspx","s",UNA,"Documented: sedevacantist writers","Una cum"],["sspv","wil","s",UNA,"Documented: sedevacantist writers","Una cum"],["sspv","pf","s",UNA,"Documented: sedevacantist writers","Una cum"],["sspv","hw","s",UNA,"Documented: sedevacantist writers","Una cum"],
+ ["sspv","thuc","v","The SSPV rejects orders derived from Abp Thuc as doubtful.","Documented","Thuc orders"],
+ ["thuc","sspx","s",UNA,"Documented: sedevacantist writers","Una cum"],["thuc","wil","s",UNA,"Documented: sedevacantist writers","Una cum"],["thuc","pf","s",UNA,"Documented: sedevacantist writers","Una cum"],["thuc","hw","s",UNA,"Documented: sedevacantist writers","Una cum"]
+];
+const TL={v:"Orders",s:"Standing",vs:"Both",r:"As a rule",i:"Inferred"};
+const OBJ={v:"Validity of orders",s:"Standing (communion, jurisdiction or doctrine)",vs:"Validity and standing",r:"Standing, held as a rule with exceptions",i:"Standing (inferred)"};
+{ const m=document.getElementById("mtx"), name=Object.fromEntries(MG.map(g=>[g[0],g])), find=(a,b)=>MR.find(r=>r[0]===a&&r[1]===b);
+  let h=`<thead><tr><th style="text-align:left">Refuses \u2193 / refused \u2192</th>${MG.map(g=>`<th class="ch ${g[2]}">${esc(g[1])}</th>`).join("")}</tr></thead><tbody>`;
+  MG.forEach(r=>{ h+=`<tr><th class="rh ${r[2]}" scope="row">${esc(r[1])}</th>`;
+    MG.forEach(c=>{ if(r[0]===c[0]){h+=`<td class="diag" aria-label="same group"></td>`;return}
+      const x=find(r[0],c[0]); h+=x?`<td><button class="cell ${x[2]}" data-a="${r[0]}" data-b="${c[0]}" aria-pressed="false" aria-label="${esc(r[1])} refuses ${esc(c[1])}: ${esc(x[5])}" title="${TL[x[2]]}">${esc(x[5])}</button></td>`:`<td></td>`; });
+    h+=`</tr>`; });
+  m.innerHTML=h+`</tbody>`;
+  const det=document.getElementById("mdet");
+  m.querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{
+    const on=b.getAttribute("aria-pressed")!=="true";
+    m.querySelectorAll(".cell").forEach(c=>c.setAttribute("aria-pressed","false"));
+    if(!on){det.className="mdet";det.innerHTML=`<b>Click a cell</b> for the grounds and what they rest on.`;return}
+    b.setAttribute("aria-pressed","true");
+    const x=find(b.dataset.a,b.dataset.b), A=name[x[0]], B=name[x[1]];
+    det.className="mdet "+A[2];
+    det.innerHTML=`<div class="mh">${esc(A[1])} refuses ${esc(B[1])}</div><p style="margin:0">${esc(x[3])}</p><div class="mm">${esc(OBJ[x[2]])} · ${esc(x[4])}</div>`;
+  }));
+}
+function showView(v){const r=v==="refuses";document.getElementById("view-tree").hidden=r;document.getElementById("view-refuses").hidden=!r;
+  document.getElementById("tab-tree").setAttribute("aria-pressed",String(!r));document.getElementById("tab-refuses").setAttribute("aria-pressed",String(r));
+  if(!r) requestAnimationFrame(updateSticky)}
+document.getElementById("tab-tree").onclick=()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} showView("tree")};
+document.getElementById("tab-refuses").onclick=()=>{location.hash="refuses";showView("refuses")};
+window.addEventListener("hashchange",()=>showView(location.hash==="#refuses"?"refuses":"tree"));
+showView(location.hash==="#refuses"?"refuses":"tree");
+let s=4; try{const v=localStorage.getItem("rft-sel"); if(v==="none") s=null; else if(v!==null&&groups[+v]) s=+v}catch(e){} select(s);
+</script>
+
+</body>
+</html>
