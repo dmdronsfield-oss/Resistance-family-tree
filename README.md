@@ -2,7 +2,7 @@
 
 An interactive family tree of the Society of St Pius X and the bodies that grew from it, from Archbishop Lefebvre's life (1905 to 1991) to the Holy See's decree of 2 July 2026.
 
-**View it:** https://dmdronsfield-oss.github.io/resistance-family-tree/
+**View it:** https://dmdronsfield-oss.github.io/Resistance-family-tree/
 
 ## What it shows
 
