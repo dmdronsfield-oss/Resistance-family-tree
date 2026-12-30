@@ -30,6 +30,8 @@ header{display:grid;gap:8px;border-bottom:2px solid var(--rubric);padding-bottom
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
 h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0}
 .lede{max-width:72ch;color:var(--muted);margin:0}
+.chartcol{display:grid;gap:14px;min-width:0}
+.keyblock{display:grid;gap:8px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend svg{flex:none;display:block}
@@ -141,7 +143,16 @@ svg{display:block}
 <header>
   <div class="eyebrow">Lefebvrist lineage · 1905 to 2026</div>
   <h1>The Resistance Family Tree</h1>
-  <p class="lede">Rome runs along the top. The Society's line steps away from it each time its standing changed. Bodies that returned to communion run beneath Rome in its colour; every other body grows from its parent at the year it became distinct. Click any line for dates, founder and the reason for the split.</p>
+  <p class="lede">Click any line for dates, founder and the reason for the split.</p>
+  <div class="nations"><span class="nl">Scale</span><div class="chips" id="scale"></div><span class="nl" style="margin-left:12px">Theme</span><div class="chips" id="theme"></div></div>
+</header>
+<nav class="tabs" aria-label="Views"><button class="tab" id="tab-tree" aria-pressed="true">Family tree</button><button class="tab" id="tab-refuses" aria-pressed="false">Who refuses whom</button></nav>
+<div id="view-tree" class="vtree">
+<section class="main">
+  <div class="chartcol">
+  <div class="chart" id="chart" aria-label="Family tree chart"></div>
+  <div class="mlist" id="mlist" aria-label="Family tree list"></div>
+<div class="keyblock" aria-label="Key">
   <div class="legend" id="legend"></div>
   <div class="legend marks">
     <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M5 15 V8 Q5 3 10 3 H33" fill="none" stroke="var(--f-rome)" stroke-width="3"/></svg>Curve: went straight from the Society to Rome</span>
@@ -150,13 +161,8 @@ svg{display:block}
     <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 4 H13 L18 12 H33" fill="none" stroke="var(--f-trad)" stroke-width="3.5"/></svg>Step: the Society's standing changes</span>
     <span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8 H33" stroke="var(--f-bish)" stroke-width="3"/><circle cx="12" cy="8" r="4" fill="var(--f-bish)"/><circle cx="24" cy="8" r="4" fill="var(--f-bish)"/></svg>Dots on a line: consecrations</span>
   </div>
-  <div class="nations"><span class="nl">Scale</span><div class="chips" id="scale"></div><span class="nl" style="margin-left:12px">Theme</span><div class="chips" id="theme"></div></div>
-</header>
-<nav class="tabs" aria-label="Views"><button class="tab" id="tab-tree" aria-pressed="true">Family tree</button><button class="tab" id="tab-refuses" aria-pressed="false">Who refuses whom</button></nav>
-<div id="view-tree" class="vtree">
-<section class="main">
-  <div class="chart" id="chart" aria-label="Family tree chart"></div>
-  <div class="mlist" id="mlist" aria-label="Family tree list"></div>
+</div>
+  </div>
   <article class="detail" id="detail" aria-live="polite"></article>
 </section>
 <section style="display:grid;gap:12px">
